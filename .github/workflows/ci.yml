@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  skeleton:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          coverage: none
+
+      - name: Install the kernel and the view engine
+        run: composer install --no-interaction --prefer-dist
+
+      - name: The map compiles
+        run: php bin/wispr map
+
+      - name: The committed map is fresh
+        run: php bin/wispr map --check
+
+      - name: The surface is readable
+        run: php bin/wispr describe

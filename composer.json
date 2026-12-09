@@ -1,0 +1,32 @@
+{
+    "name": "wispr/api",
+    "type": "project",
+    "description": "A stateless JSON API skeleton: routes, validation, no session, no CSRF.",
+    "license": "MIT",
+    "keywords": [
+        "wispr",
+        "skeleton",
+        "api",
+        "json"
+    ],
+    "require": {
+        "php": "^8.6",
+        "wispr/core": "^0.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "@php bin/wispr map",
+            "@php -r \"echo PHP_EOL . 'Wispr API is ready. Run: php bin/wispr serve' . PHP_EOL;\""
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "alpha",
+    "prefer-stable": true
+}

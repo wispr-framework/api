@@ -1,0 +1,10 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Wispr\Cli\Application;
+
+require dirname(__DIR__) . '/autoload.php';
+
+exit(Application::main(dirname(__DIR__), $_SERVER['argv'] ?? []));
